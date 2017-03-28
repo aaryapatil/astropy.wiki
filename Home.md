@@ -2,7 +2,7 @@
 
 ### Sub-Organization: AstroPy
 
-### 1. Student Information
+## 1. Student Information
 
 * Name: Aarya Patil
 * Email: [aaryapatil1996@gmail.com](aaryapatil1996@gmail.com)
@@ -11,7 +11,7 @@
 * Github ID: [AustereCuriosity](https://github.com/AustereCuriosity)	
 * Instant Messaging: Google Hangout (aaryapatil1996@gmail.com)	
 
-### 2. University Information
+## 2. University Information
 	
 * University: [Pune Institute of Computer Technology](http://pict.edu/)
 * Major: Computer Science & Engineering
@@ -19,35 +19,41 @@
 * Expected Graduation Date: June 2018
 * Degree: Bachelor of Engineering (Honors)
 
-### 3. Project Proposal Information
+## 3. Project Proposal Information
 
-### Proposal abstract
+### Proposal title: 
 
+### Proposal abstract:
 
+### Proposal Detailed Description/Timeline:
 
-
-##Software packages to be used
+### Software packages to be used:
 ``astropy``, ``numpy``, ``yaml``, ``scipy``(maybe)
 
-##How I propose to complete this project
-I have been contributing to Astropy, specially to the ``astropy.io`` and ``astropy.table`` modules for a while now. I have spent significant time understanding the codebase, the io and table functionalities and the driver cause for use of mixin columns. The starting point for this project was to tackle the issue (), contributing to which made it easier for me to precisely sketch the problem skeleton.
+### Links to patch/code samples:
 
-### 8. Deliverables
+### Links to additional information:
 
+## 4. Other Schedule Information
 
-### 9. Benefits to The Community.
-
-
-## 10. Timeline
+### Commitments:
 
 
-## 11. Commitments
-
+### GSOC participation: 
 
 * I have **not** participated in GSoC before.
-* I am **not** applying to any other organization except AstroPy.
+* I am **not** applying to any other organization.
 
-## 12. About Me.
+## 5. How do I propose to complete this project
+
+I have been contributing to Astropy, specially to the ``astropy.io`` and ``astropy.table`` modules for a while now. I have spent significant time understanding the codebase, the io and table functionalities and the driver cause for use of mixin columns. The starting point for this project was to tackle the issue (), contributing to which made it easier for me to precisely sketch the problem skeleton.
+## 8. Deliverables
+
+
+## 6. Benefits to The Community.
+
+
+## 7. About Me.
 
 **The universe is expanding each day and so is our knowledge of its complexity. I do not understand it completely, but I would like to spend my life trying to know it a little better.** This is me, quoting in my own words, a perception of myself that I believe in.
 
@@ -57,7 +63,7 @@ Coming to my formal introduction, I am Aarya Patil, a third-year undergraduate s
 
 My introduction to the world of Open Source was rather recent. It has been a delight to converse with the Astropy developers, understand their ideologies and put across new ideas to this altogether collaborative environment. I would like to thank the developers, who help me learn new things everyday and will continue to do so.
 
-It has been rather stereotypical to either be a hopeless romantic of the arts or to develop a scientific skepticism. But I have never been a stickler for stereotypes. I like to believe great science requires greater imagination. So when I am not engrossed in the above listed work, you can find me contemplating about the world and its residents on my art [blog](http://warmcoldheartedradiance.tumblr.com/).
+It has been rather stereotypical to either be a hopeless romantic of the arts or to develop a scientific skepticism. But I have never been a stickler for stereotypes. I like to believe great science requires greater imagination. So when I am not engrossed in the above listed activities, you can find me contemplating about the world and its residents on my Art [Blog](http://warmcoldheartedradiance.tumblr.com/).
 
-## 13. Eligibility
+## 8. Eligibility
 Yes, I am eligible to receive payments from Google. In case you need any clarification or further explanation of any approach/feature, feel free to contact me at aaryapatil1996@gmail.com and I would be happy to provide it to you. 

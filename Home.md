@@ -1,8 +1,8 @@
-### Organization: OpenAstronomy
+## Organization: OpenAstronomy
 
 ### Sub-Organization: AstroPy
 
-## 1. Student Information
+### 1. Student Information
 
 * Name: Aarya Patil
 * Email: [aaryapatil1996@gmail.com](aaryapatil1996@gmail.com)
@@ -11,7 +11,7 @@
 * Github ID: [AustereCuriosity](https://github.com/AustereCuriosity)	
 * Instant Messaging: Google Hangout (aaryapatil1996@gmail.com)	
 
-## 2. University Information
+### 2. University Information
 	
 * University: [Pune Institute of Computer Technology](http://pict.edu/)
 * Major: Computer Science & Engineering
@@ -47,6 +47,7 @@
 ## 5. How do I propose to complete this project
 
 I have been contributing to Astropy, specially to the ``astropy.io`` and ``astropy.table`` modules for a while now. I have spent significant time understanding the codebase, the io and table functionalities and the driver cause for use of mixin columns. The starting point for this project was to tackle the issue (), contributing to which made it easier for me to precisely sketch the problem skeleton.
+
 ## 8. Deliverables
 
 

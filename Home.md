@@ -128,7 +128,7 @@ Final results of Google Summer of Code 2017 announced.
 
 Note: I would be writing documentation, tests and doc-tests along with writing the code for the protocol proposed in the project. This would make sure that mentors are able to understand my ideas vividly and would ensure correctness and ease of maintainability. **I would be committing changes and pushing them regularly to my remote development branches, so that Astropy developers can review my code and provide valuable feedback.**
 
-### Software packages to be used:
+### Software packages to be used
 
 ``astropy``, ``numpy``, `re`, ``yaml``, ``scipy``(maybe)
 
@@ -148,7 +148,9 @@ I have also opened the following issues in Astropy:
 1. [Adding Time column to alreading existing Table or QTable makes the column a Column object with dtype= 'object'](https://github.com/astropy/astropy/issues/5911)
 2. [Adding FITS_LDAC format for reading in astropy.table.Table.read()](https://github.com/astropy/astropy/issues/5193)
 
-### Links to additional information:
+### Links to additional information
+
+
 
 ### 4. Other Schedule Information
 

@@ -150,7 +150,7 @@ I have also opened the following issues in Astropy:
 
 ### Links to additional information
 
-
+Will be updating soon.
 
 ### 4. Other Schedule Information
 
@@ -179,9 +179,11 @@ I would consult stackoverflow and the regular sources Google, Python docs etc. f
 
 ### 5. Deliverables
 
+Will be updating soon.
 
 ### 6. Benefits to The Community.
 
+Will be updating soon.
 
 ### 7. About Me.
 

@@ -5,7 +5,7 @@
 ### 1. Student Information
 
 * Name: Aarya Patil
-* Email: [aaryapatil1996@gmail.com](aaryapatil1996@gmail.com)
+* Email: aaryapatil1996@gmail.com
 * Time Zone: +0530 GMT
 * IRC Handle: Haikyu	
 * Github ID: [AustereCuriosity](https://github.com/AustereCuriosity)	

@@ -109,12 +109,15 @@ This would be followed by an approach to 100% round-tripping as described in the
 For storing time in FITS, instead of the serialised time strings, the lossless version of storing ``jd1 and jd2`` would be preferred.
 
 * 15th August - 23rd August (1 week)
+
 The final week. I would add AstroPy tutorials and update the AstroPy core package documentation to show the new capabilities. I would also clean up the code (make it PEP8 compliant) and fix/add tests if required. This can also serve as a buffer week to work on adding support for FITS Schema, a simple data modelling and validation language for FITS, in order to conform to the new AstroPy standard (on discussion with mentor). This would ensure easier extensibility of this project. 
 
 * 23rd August - 29th August (1 week)
+
 Mentors submit final project reports to Google. 
 
 * 30th August
+
 Final results of Google Summer of Code 2017 announced.
 
 Note: I would be writing documentation, tests and doc-tests along with writing the code for the protocol proposed in the project. This would make sure that mentors are able to understand my ideas vividly and would ensure correctness and ease of maintainability. **I would be committing changes and pushing them regularly to my remote development branches, so that AstroPy developers can review my code and provide valuable feedback.**
@@ -131,6 +134,13 @@ Note: I would be writing documentation, tests and doc-tests along with writing t
 
 ### Commitments:
 
+I would be interning elsewhere from 15th June - 15th July. The office timings are from UTC 5:00 A.M - UTC 12:00 A.M. The time difference should not be a problem because I would being getting done with my internship when AstroPy developers would wake up, so I can communicate with my mentors without any problems. I have familiarity with the initial part of my project (Allowing mixin columns to be written as normal columns), having worked on the PR **(#5910)**. My familiarity with the mixin protocol should compensate here. Nevertheless, I would be able to devote 6-7 hours on weekdays and as many as I want on weekends. This way, I would be able to devote the required minimum of ~35-40 hours for Summer of Code. 
+
+I **would not** be multi-tasking, I would reserve 6-7 hours of uninterrupted time, every weekday (during the 4 weeks of my other internship) for the work. I would be entirely free on weekends so I would face no hurdles there. Any extra time, if required would be devoted to Summer of Code. I am certain that I will be able to use my familiarity with this project for working at a faster pace.
+
+I am completely free after the 15th of July and can devote time as I see fit after that. My classes for the final year begin from the first week of August. Having finished all discipline courses by the end of this academic year, my academic load would be extremely minimal.
+
+I do not have any logistical issues, I have 24/7 access to high-speed internet and would not be travelling anywhere during the internship period.
 
 ### GSOC participation: 
 

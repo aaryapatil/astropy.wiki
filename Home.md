@@ -134,17 +134,17 @@ Note: I would be writing documentation, tests and doc-tests along with writing t
 
 ### Links to patch/code samples
 
-* **Astropy**
+**Astropy**
 1. [Allow Quantity column to be written as a normal column to a FITS, votable or HDF5 file](https://github.com/astropy/astropy/pull/5910)
 2. [Specifying data types for columns when using fast ASCII readers, using the converter paramater](https://github.com/astropy/astropy/pull/5885)
 
-* Merged PRs in other packages:
+Merged PRs in other packages:
 1. **Sewpy**
  * [Added functionality for writing default.psf and accepting user specified input PSF file](https://github.com/megalut/sewpy/pull/15)
 2. **Numpy**
  * [Update add_newdocs.py for a small documentation fix](https://github.com/numpy/numpy/pull/8040)
 
-* I have also opened the following issues in Astropy:
+I have also opened the following issues in Astropy:
 1. [Adding Time column to alreading existing Table or QTable makes the column a Column object with dtype= 'object'](https://github.com/astropy/astropy/issues/5911)
 2. [Adding FITS_LDAC format for reading in astropy.table.Table.read()](https://github.com/astropy/astropy/issues/5193)
 

@@ -35,7 +35,7 @@ I have two source catalogues of a star cluster, extracted from images of the clu
 
 I have quoted a problem that I faced while working on a previous astronomical photometry project. This is one of the common problems that astronomers face and I propose to work on solving it.
 
-I should say that this project is fairly open. I have suggested one scenario where the different parts of Astropy could work together better, but that is not the only thing that can be done in order to improve the situation.
+I should say that this project is fairly open-ended. I have suggested one scenario where the different parts of Astropy could work together better, but that is not the only thing that can be done in order to improve the situation.
 
 ### Proposal Detailed Description
 
@@ -156,11 +156,7 @@ I have also opened the following issues in Astropy:
 
 ### Commitments:
 
-I would be interning elsewhere from 15th June - 15th July. The office timings are from UTC 5:00 A.M - UTC 12:00 A.M. The time difference should not be a problem because I would being getting done with my internship when Astropy developers would wake up, so I can communicate with my mentors without any problems. I have familiarity with the initial part of my project (Allowing mixin columns to be written as normal columns), having worked on the PR **(#5910)**. My familiarity with the mixin protocol should compensate here. Nevertheless, I would be able to devote 6-7 hours on weekdays and as many as I want on weekends. This way, I would be able to devote the required minimum of ~35-40 hours for Summer of Code. 
-
-I **would not** be multi-tasking, I would reserve 6-7 hours of uninterrupted time, every weekday (during the 4 weeks of my other internship) for the work. I would be entirely free on weekends so I would face no hurdles there. Any extra time, if required would be devoted to Summer of Code. I am certain that I will be able to use my familiarity with this project for working at a faster pace.
-
-I am completely free after the 15th of July and can devote time as I see fit after that. My classes for the final year begin from the first week of August. Having finished all discipline courses by the end of this academic year, my academic load would be extremely minimal.
+I have applied for an internship elsewhere, the results of which are yet to arrive. Nevertheless, GSOC will be my first priority, whether or not I get accepted for the same. If I do get selected, the internship will be from 1st June - 30th June. The time difference should not be a problem because I would being getting done with my internship when Astropy developers would wake up, so I can communicate with my mentors without any problems. I have familiarity with the initial part of my project (Allowing mixin columns to be written as normal columns), having worked on the PR **(#5910)**. My familiarity with the mixin protocol should compensate here. Nevertheless, I would be able to devote 6-7 hours on weekdays and as many as I want on weekends. This way, I would be able to devote the required minimum of ~35-40 hours for Summer of Code. My classes for the final year begin from the first week of August. Having finished all discipline courses by the end of this academic year, my academic load would be extremely minimal.
 
 I do not have any logistical issues, I have 24/7 access to high-speed internet and would not be travelling anywhere during the internship period.
 

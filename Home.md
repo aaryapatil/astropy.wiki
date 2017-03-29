@@ -37,9 +37,7 @@ I have quoted a problem that I faced while working on a previous astronomical ph
 
 I should say that this project is fairly open. I have suggested one scenario where the different parts of AstroPy could work together better, but that is not the only thing that can be done in order to improve the situation.
 
-### Proposal Detailed Description/Timeline:
-
-* Detailed Description
+### Proposal Detailed Description
 
 I would like to divide this project in the following stages:
 
@@ -62,38 +60,61 @@ My approach towards solving this problem involves combining the advantages of bo
 
 Retrieving the (sub)class the object belongs to, followed by its relevant metadata. All the metadata that can be mapped to the existing FITS standard keywords will be mapped and stored as FITS encoding. We will then use Tom Aldcroft's ECSV definition to serialise all the metadata into a single YAML string. This can then be used to store the information in FITS headers directly in the form of AstroPy Objects. This defines a new encoding, which allows us to associate conventional WCS and Time information with FITS data, along with any other information that can be expressed in terms of AstroPy Objects to be stored as well. This will provide a lossless way of transferring AstroPy Objects from program to program—but based on FITS headers instead of free-format text. Although, this approach provides better capabilities, sophisticated routines to allow the distinction between metadata which can be stored with existing keywords and those which can only be stored as AstroPy objects using COMMENTS header, would be required. 
 
-  COMMENT ASTROPY ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ASTROPY
-  COMMENT ASTROPY            Beginning of ASTROPY data for SkyCoord object         ASTROPY 
-  COMMENT ASTROPY ................................................................ ASTROPY
-  
-  COMMENT ASTROPY ................................................................ ASTROPY 
-  COMMENT ASTROPY               End of ASTROPY data for SkyCoord object            ASTROPY 
-  COMMENT ASTROPY ---------------------------------------------------------------- ASTROPY
+### Timeline
 
-* Timeline
+* 22nd April - 23rd May (Community bonding period)
 
-### 22nd April - 23rd May (Community bonding period)
+I would be spending this time in understanding the mixin columns and the relevant metadata associated with them along with a detailed study of the FITS standard keywords. I will generate a list of all the features of the SkyCoord, Time and Quantity(subclasses) which are not found in the FITS standard. Since I already have a fair understanding of mixin columns, I propose to work on solving the Details and Caveats of mixin columns, listed in the [docs](http://docs.astropy.org/en/stable/table/mixin_columns.html), during this period. Tackling these, I would get a better idea about the internal working of mixin columns and there will be lesser distinction between mixin and normal columns.
 
+* 23rd May - 20th June (4 weeks)
 
-### 23rd May - 20th June (4 weeks)
+I would utilise this peak time for devising and writing a standard API definition for writing SkyCoord and Time objects with relevant metadata to the existing FITS standard. This involves making mixin columns a bit smarter about representing themselves. This would be done by adding a method to the mixin protocol that returns a list of normal table columns and some meta information that goes into the table header. ``Table.write()`` would then check if mixin columns provide this method and make a temporary copy of the Table where mixin columns are replaced with the new regular table columns before writing.
 
+1. Saving SkyCoord:
 
-### 20th June - 27th June (1 week, Mid-Term evaluation)
+For writing, the default representation would transform a SkyCoord mixin column to normal (non-mixin) columns for ``RA and DEC`` and then add the appropriate WCS to the FITS header. Alternatively, this could be implemented as a 2D column inside a FITS table. Thus we would have to declare to the parent table that the SkyCoord column should be considered as effectively an embedded table (dict of columns) for purposes of representation. Then, the frame attributes would be written in appropriately-named meta entries and the WCS can be stored in appropriate header keywords.
 
+2. Saving Time:
 
-### 27th June - 18th July (3 weeks)
+We can currently save Time instances as FITS-compliant strings through the implementation in the PR [#3547](https://github.com/astropy/astropy/pull/3547)
+I would be implementing the remaining part, which is to store Time objects as binary columns with appropriate header information, the most important being, scale. The binary data can either be two doubles (jd1, jd2) or an offset from a reference time using a single double. The FITS standard explicitly allows giving the offset from a reference time by setting an appropriate reference time in the header, thus we can use the ``DATEREF or MJDREF`` mechanism.
 
+Thus, this would allow users to write SkyCoord and Time mixin columns as normal columns to FITS and to store crucial metadata using available keywords.
 
-### 18th July - 15th August (4 weeks)
+* 20th June - 27th June (1 week, Mid-Term evaluation)
 
+Although I would be frequently asking for feedback from my mentors and the AstroPy community, I would solicit feedback from the astronomical community on the above defined protocols, in order to get a broader perspective. This will help to provide an overall promise and ease for this protocol. This time will also be used to implement test cases and solve any bugs encountered in the earlier step.
 
-### 15th August - 23rd August (1 week)
-The final week. I would add AstroPy tutorials and update the AstroPy core package documentation to show the new capabilities. I would also clean up the code (make it PEP8 compliant) and fix/add tests if required. This can also serve as a buffer week to work on adding support for FITS Schema, a simple data modelling and validation language for FITS, in order to adhere to the FITS Standard (on discussion with mentor). This would ensure easier extensibility of this project. 
+* 27th June - 18th July (3 weeks)
 
-### 23rd August - 29th August (1 week)
+During this period, I will be implementing a format for ECSV to write mixin metadata, that is easily readable/parsable without AstroPy.
+
+Serialising SkyCoord in ECSV will be a rather simpler task, once we have all the relevant frame attributes supplied by the above defined mixin protocol. I will be using and upgrading Tom Aldcroft's ECSV definition for serialising metadata and to return a complete YAML string.
+
+Serialising Time would be a little complicated. The AstroPy Time object has some features not found in the FITS standard (and the converse is most certainly true):
+1. Attributes location, delta_ut1_utc and delta_tdb_tt. In AstroPy Time these can all be arrays which are broadcastable to the Time values. In the FITS standard, location is a scalar expressed via keyword(s) and thus we need a way to store the vector location. I would need my mentors' advice for the same. The delta_* attributes can most likely be re-calculable and can thus be dropped for storage.
+2. The FITS standard appears to only consider three formats, ISO string, JD and MJD. Time allows several other formats like unix or cxcsec, etc. with a reference time, for representing the values. Some users may explicitly want to serialise their Time object in the format of their choosing.
+
+Thus, I would utilise this time, for serialising Time to ECSV using one of the two methods:
+
+1. Store jd1 and jd2, regardless of format. This will result in storing the time values as 128 bits, double-double precision and will prove to be a ``lossless`` version.
+2. Store the representation values for the format. This is lossy but meets the common-use needs. This will be used as the default representation with the option of overriding this with (1), when specified by the user.
+
+* 18th July - 15th August (4 weeks)
+
+Now comes a tricky part, which is to exploit the FITS keywords for preserving as much metadata which can be used by other software packages. The various DATE-* header strings and the WCS keywords in the existing standard will be stored using the mixin protocol. 
+
+This would be followed by an approach to 100% round-tripping as described in the detailed description. After supporting 100% round-tripping of any table to ECSV which will be done in the earlier step, we will be using a single YAML string and storing it using carefully constructed COMMENT cards, as described above. Thus, we will be defining a new standard for storing AstroPy objects in FITS.
+
+For storing time in FITS, instead of the serialised time strings, the lossless version of storing ``jd1 and jd2`` would be preferred.
+
+* 15th August - 23rd August (1 week)
+The final week. I would add AstroPy tutorials and update the AstroPy core package documentation to show the new capabilities. I would also clean up the code (make it PEP8 compliant) and fix/add tests if required. This can also serve as a buffer week to work on adding support for FITS Schema, a simple data modeling and validation language for FITS, in order to conform to the new AstroPy standard (on discussion with mentor). This would ensure easier extensibility of this project. 
+
+* 23rd August - 29th August (1 week)
 Mentors submit final project reports to Google. 
 
-### 30th August
+* 30th August
 Final results of Google Summer of Code 2017 announced.
 
 Note: I would be writing documentation, tests and doc-tests along with writing the code for the protocol proposed in the project. This would make sure that mentors are able to understand my ideas vividly and would ensure correctness and ease of maintainability. **I would be committing changes and pushing them regularly to my remote development branches, so that AstroPy developers can review my code and provide valuable feedback.**

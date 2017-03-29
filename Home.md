@@ -27,7 +27,7 @@
 
 ### Proposal abstract
 
-AstroPy has emerged as an integration of several independent packages (PyFits, asciitable), each responsible for an individual task in the storage, reduction and analysis pipeline of the astronomical data sets. It has mostly unified the interface in order to make these entities coalesce. However, the need for AstroPy to shine as a single package and not just a collection of functionally independent modules, calls for seamless interoperability between the three special and powerful constituents of AstroPy, coordinates, time and units. We seek to develop a protocol that allows their storage, ``the mixin columns``, in FITS and ascii tables, while still ensuring round tripping. Abiding by the rules set by the FITS standard adopted by the astronomical community worldwide, requires mapping of the special AstroPy objects, with extensive associated metadata, to the standard keywords. We thus want to achieve the ideal goal of preserving complete information, while still going hand in hand with the defined standard. 
+AstroPy has emerged as an integration of several independent packages (PyFits, asciitable), each responsible for an individual task in the storage, reduction and analysis pipeline of the astronomical data sets. It has mostly unified the interface in order to make these entities coalesce. However, the need for AstroPy to shine as a single package and not just a collection of functionally independent modules, calls for seamless interoperability between the three special and powerful constituents of AstroPy, coordinates, time and units. We seek to develop a protocol that allows their storage, ``the mixin columns``, in FITS and ascii tables, while still ensuring round tripping. Abiding by the rules set by the FITS standard, requires mapping of the special AstroPy objects, with extensive associated metadata, to the standard keywords. We thus want to achieve the ideal goal of preserving complete information, while still going hand in hand with the defined standard. 
 
 I intend to work on the above project, ``Seamless Combination of SkyCoord, Table, WCS, and FITS``. This would involve defining a protocol which could solve common astronomical problems, one of which is described below:
 
@@ -104,12 +104,12 @@ Thus, I would utilise this time, for serialising Time to ECSV using one of the t
 
 Now comes a tricky part, which is to exploit the FITS keywords for preserving as much metadata which can be used by other software packages. The various DATE-* header strings and the WCS keywords in the existing standard will be stored using the mixin protocol. 
 
-This would be followed by an approach to 100% round-tripping as described in the detailed description. After supporting 100% round-tripping of any table to ECSV which will be done in the earlier step, we will be using a single YAML string and storing it using carefully constructed COMMENT cards, as described above. Thus, we will be defining a new standard for storing AstroPy objects in FITS.
+This would be followed by an approach to 100% round-tripping as described in the detailed description. After supporting 100% round-tripping of any table to ECSV which will be done in the earlier step, we will be using a single YAML string and storing it using carefully constructed COMMENT cards, as described above. Thus, we will be defining a new standard for storing AstroPy objects in FITS and an API will be designed to store the same.
 
 For storing time in FITS, instead of the serialised time strings, the lossless version of storing ``jd1 and jd2`` would be preferred.
 
 * 15th August - 23rd August (1 week)
-The final week. I would add AstroPy tutorials and update the AstroPy core package documentation to show the new capabilities. I would also clean up the code (make it PEP8 compliant) and fix/add tests if required. This can also serve as a buffer week to work on adding support for FITS Schema, a simple data modeling and validation language for FITS, in order to conform to the new AstroPy standard (on discussion with mentor). This would ensure easier extensibility of this project. 
+The final week. I would add AstroPy tutorials and update the AstroPy core package documentation to show the new capabilities. I would also clean up the code (make it PEP8 compliant) and fix/add tests if required. This can also serve as a buffer week to work on adding support for FITS Schema, a simple data modelling and validation language for FITS, in order to conform to the new AstroPy standard (on discussion with mentor). This would ensure easier extensibility of this project. 
 
 * 23rd August - 29th August (1 week)
 Mentors submit final project reports to Google. 

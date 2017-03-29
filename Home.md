@@ -42,6 +42,7 @@ I should say that this project is fairly open. I have suggested one scenario whe
 I would like to divide this project in the following stages:
 
 * API definition for writing SkyCoord and Time as normal columns in FITS tables
+
 This involves devising a ``Standard API definition`` for writing SkyCoord (``RA, DEC`` along with appropriate WCS to the FITS header) and Time (``jd1, jd2``, a pair of doubles, or ``offset``, a double, as a FITS table column along with scale and optionally an appropriate reference time to the FITS header) objects. This involves allowing these to be written as normal columns in FITS tables and storing the most important metadata associated with each in the relevant FITS keywords. I have been working on doing the same for Quantity objects in PR [#5910](https://github.com/astropy/astropy/pull/5910) where the associated metadata being stored is their unit.
 
 * Defining protocols for meta data that make it work between different packages

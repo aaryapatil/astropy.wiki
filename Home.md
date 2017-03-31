@@ -67,11 +67,11 @@ Retrieving the (sub)class the object belongs to, followed by its relevant metada
 
 ### Timeline
 
-* 22nd April - 23rd May (Community bonding period)
+* 5th May - 30th May (Community bonding period)
 
 I would be spending this time in understanding the internals of mixin columns and relevant metadata associated with them. I would also be doing a detailed study of the FITS standard keywords. This would result in generation of a list of all the features of the SkyCoord, Time and Quantity(subclasses) which are not found in the FITS standard. Since I already have a fair understanding of mixin columns, I propose to work on solving the ``Details and Caveats`` of mixin columns, listed in the [docs](http://docs.astropy.org/en/stable/table/mixin_columns.html), during this period. Tackling these, there will be lesser distinction between mixin and normal columns. I would also work on storing the metadata of Quantity subclasses, which would be a rather simple task. (I would be working on this even before the community bonding period starts). 
 
-* 23rd May - 20th June (4 weeks)
+* 31st May - 25th June (4 weeks)
 
 I would utilise this peak time for devising and coding a standard API definition for writing SkyCoord and Time objects with relevant metadata to the existing FITS standard. This involves making mixin columns a bit smarter about representing themselves. This would be done by adding a method to the mixin protocol that returns a list of normal table columns and some meta information that goes into the FITS header. ``Table.write()`` would then check if mixin columns provide this method and make a temporary copy of the Table where mixin columns are replaced with the new regular table columns before writing.
 
@@ -86,12 +86,12 @@ I would be implementing the remaining part, which is to store Time objects as bi
 
 Thus, this would allow users to write SkyCoord and Time mixin columns as normal columns to FITS and to store crucial metadata using available keywords.
 
-* 20th June - 27th June (1 week, Mid-Term evaluation)
+* 26th June - 30th June (1 week, Evaluation)
 
 Although I would be frequently asking for feedback from my mentors and the Astropy community, I would solicit feedback from the astronomical community on the above defined protocols, in order to get a broader perspective. This will help in order to provide an overall promise and ease for this protocol. 
 This period will also be used to implement test cases and solve any bugs encountered in the earlier step.
 
-* 27th June - 18th July (3 weeks)
+* 1st July - 23rd July (3 weeks)
 
 During this period, I will be sketching and implementing a format for writing mixin metadata in ECSV, that is easily readable/parsable without Astropy.
 
@@ -106,7 +106,11 @@ Thus, I would utilise this time (2 weeks), for serialising Time to ECSV using on
 1. Store jd1 and jd2, regardless of format. This will result in storing the time values as 128 bits, double-double precision and will prove to be a ``lossless`` version.
 2. Store the representation values for the format. This is lossy but meets the common-use needs. This will be used as the default representation with the option of overriding this with (1), when specified by the user.
 
-* 18th July - 15th August (4 weeks)
+* 24th July - 28th July (1 week, Evaluation)
+
+This period would be solely used to implement test cases and solve any bugs encountered in the earlier steps. I would also be documenting all the work done.
+
+* 29th July - 20th August (4 weeks)
 
 Now comes a tricky part, which is to exploit the FITS keywords for preserving as much metadata as possible. This can then be used by other software packages. The various DATE-* header strings and the WCS keyword values in the existing standard will be stored using the mixin protocol. (2 weeks)
 
@@ -114,15 +118,15 @@ This would be followed by an approach to 100% round-tripping as described in the
 
 For storing time in FITS, instead of the serialised time strings, the lossless version of storing ``jd1 and jd2`` would be preferred.
 
-* 15th August - 23rd August (1 week)
+* 21st August - 29th August (1 week)
 
 The final week. I would add Astropy tutorials and update the Astropy core package documentation to show the new capabilities. I would also clean up the code (make it PEP8 compliant) and fix/add tests if required. This can also serve as a buffer week to work on adding support for FITS Schema, a simple data modelling and validation language for FITS, in order to conform to the new Astropy standard (on discussion with mentor). This would ensure easier extensibility of this project. 
 
-* 23rd August - 29th August (1 week)
+* 29th August - 5th September (1 week)
 
 Mentors submit final project reports to Google. 
 
-* 30th August
+* 6th September
 
 Final results of Google Summer of Code 2017 announced.
 
@@ -156,7 +160,7 @@ Will be updating soon.
 
 ### Commitments:
 
-I do not plan to work elsewhere, nor do I plan to go on a vacation during this period. I will be having my sixth semester final exams during the period 15th May - 25th May. I have familiarity with the initial part of this project (Allowing mixin columns to be written as normal columns), having worked on the PR **(#5910)**. This would help me complete my work at a faster pace and compensate here. My classes for the final year begin from the first week of August. Having finished all the discipline courses by the end of this academic year, my academic load would be extremely minimal. Nevertheless, I would be able to devote as much time as needed for GSOC. 
+I do not plan to work elsewhere, nor do I plan to go on a vacation during this period. I will be having my sixth semester final exams during the period 15th May - 25th May. I am familiar with the initial part of this project (Allowing mixin columns to be written as normal columns), having worked on the PR **(#5910)**. This would help me complete my work at a faster pace and compensate here. My classes for the final year begin from the first week of August. Having finished all the discipline courses by the end of this academic year, my academic load would be extremely minimal. Nevertheless, I would be able to devote as much time as needed for GSOC. 
 
 I do not have any logistical issues, I have 24/7 access to high-speed internet and I would not be travelling anywhere during the internship period.
 
